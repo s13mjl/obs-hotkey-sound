@@ -38,7 +38,7 @@
     },
     "name": "obs-hotkey-sound",
     "displayName": "Hotkey Sound Feedback",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "author": "obs-hotkey-sound contributors",
     "website": "https://github.com/",
     "email": "noreply@example.com"

@@ -10,6 +10,8 @@ the Free Software Foundation; either version 2 of the License, or
 
 #pragma once
 
+#include <obs-frontend-api.h>
+
 namespace HotkeyRouter {
 
 /*
@@ -23,5 +25,11 @@ void Install();
 void Shutdown();
 
 bool IsInstalled();
+
+/*
+ * Feed every OBS frontend event here. The router uses them to detect whether
+ * a hotkey action really took effect before playing the cue.
+ */
+void NotifyFrontendEvent(enum obs_frontend_event event);
 
 } // namespace HotkeyRouter

@@ -15,6 +15,9 @@ the Free Software Foundation; either version 2 of the License, or
 
 struct PluginSettings {
 	bool enabled = true;
+	/* true: play the cue only after OBS reports a matching state change;
+	 * false: play the cue as soon as the hotkey is pressed. */
+	bool require_effect = true;
 	std::string sound_path; /* empty = use the bundled beep.wav */
 };
 
@@ -28,7 +31,7 @@ public:
 	void Save() const;
 
 	PluginSettings Snapshot() const;
-	void Update(bool enabled, const std::string &sound_path);
+	void Update(bool enabled, bool require_effect, const std::string &sound_path);
 
 	/* Empty configured_path resolves to the bundled beep.wav. */
 	std::string ResolveSoundPath(const std::string &configured_path) const;

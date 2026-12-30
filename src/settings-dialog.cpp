@@ -53,6 +53,13 @@ public:
 		enabled_box_ = new QCheckBox(obs_module_text("EnableCheckbox"), this);
 		layout->addWidget(enabled_box_);
 
+		confirm_box_ = new QCheckBox(obs_module_text("ConfirmCheckbox"), this);
+		layout->addWidget(confirm_box_);
+
+		auto *confirm_hint = new QLabel(obs_module_text("ConfirmHintLabel"), this);
+		confirm_hint->setWordWrap(true);
+		layout->addWidget(confirm_hint);
+
 		auto *sound_label = new QLabel(obs_module_text("SoundFileLabel"), this);
 		layout->addWidget(sound_label);
 
@@ -81,6 +88,7 @@ public:
 
 		const PluginSettings current = SettingsStore::Instance().Snapshot();
 		enabled_box_->setChecked(current.enabled);
+		confirm_box_->setChecked(current.require_effect);
 		path_edit_->setText(FromUtf8(current.sound_path));
 
 		connect(browse_button, &QPushButton::clicked, this, [this]() {
@@ -109,10 +117,13 @@ public:
 
 	bool IsEnabled() const { return enabled_box_->isChecked(); }
 
+	bool RequireEffect() const { return confirm_box_->isChecked(); }
+
 	std::string SoundPath() const { return ToUtf8(path_edit_->text().trimmed()); }
 
 private:
 	QCheckBox *enabled_box_ = nullptr;
+	QCheckBox *confirm_box_ = nullptr;
 	QLineEdit *path_edit_ = nullptr;
 };
 
@@ -127,7 +138,7 @@ void Show()
 	if (dialog.exec() != QDialog::Accepted)
 		return;
 
-	SettingsStore::Instance().Update(dialog.IsEnabled(), dialog.SoundPath());
+	SettingsStore::Instance().Update(dialog.IsEnabled(), dialog.RequireEffect(), dialog.SoundPath());
 }
 
 } // namespace SettingsDialog

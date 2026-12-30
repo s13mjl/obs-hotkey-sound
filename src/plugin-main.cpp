@@ -32,6 +32,8 @@ OBS_MODULE_USE_DEFAULT_LOCALE(PLUGIN_NAME, "en-US")
 
 static void OnFrontendEvent(enum obs_frontend_event event, void * /*data*/)
 {
+	HotkeyRouter::NotifyFrontendEvent(event);
+
 	switch (event) {
 	case OBS_FRONTEND_EVENT_FINISHED_LOADING:
 		/* The OBS frontend installs its own hotkey router while starting up.

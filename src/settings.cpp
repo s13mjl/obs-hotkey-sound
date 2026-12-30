@@ -84,6 +84,8 @@ void SettingsStore::Load()
 	PluginSettings loaded;
 	if (obs_data_has_user_value(data, "enabled"))
 		loaded.enabled = obs_data_get_bool(data, "enabled");
+	if (obs_data_has_user_value(data, "require_effect"))
+		loaded.require_effect = obs_data_get_bool(data, "require_effect");
 
 	const char *sound_path = obs_data_get_string(data, "sound_path");
 	if (sound_path && *sound_path)
@@ -113,6 +115,7 @@ void SettingsStore::Save() const
 
 	obs_data_t *data = obs_data_create();
 	obs_data_set_bool(data, "enabled", snapshot.enabled);
+	obs_data_set_bool(data, "require_effect", snapshot.require_effect);
 	obs_data_set_string(data, "sound_path", snapshot.sound_path.c_str());
 
 	const bool ok = obs_data_save_json_safe(data, path.c_str(), "tmp", "bak");
@@ -128,11 +131,12 @@ PluginSettings SettingsStore::Snapshot() const
 	return settings_;
 }
 
-void SettingsStore::Update(bool enabled, const std::string &sound_path)
+void SettingsStore::Update(bool enabled, bool require_effect, const std::string &sound_path)
 {
 	{
 		std::lock_guard<std::mutex> lock(mutex_);
 		settings_.enabled = enabled;
+		settings_.require_effect = require_effect;
 		settings_.sound_path = sound_path;
 	}
 	Save();
