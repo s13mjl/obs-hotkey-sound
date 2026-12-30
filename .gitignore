@@ -1,0 +1,19 @@
+# Build directories
+/build*/
+/release/
+
+# OBS SDK / dependency cache downloaded by CMake
+/.deps/
+
+# CMake build number cache
+/cmake/.CMakeBuildNumber
+
+# IDE / compiler artifacts
+*.user
+*.pdb
+*.ilk
+*.obj
+*.log
+
+# macOS
+.DS_Store
